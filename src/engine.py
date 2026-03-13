@@ -1,137 +1,239 @@
 # src/engine.py
 import logging
-from typing import List, Dict, Optional
-from src import config
-from src.models import Actor, Mision, HistorialMision
-from src.priority_engine import calcular_prioridad, calcular_prioridad_ajustada_actor
+import random
+import uuid
+
+from src.models import Comercio, Cliente, Repartidor, Pedido
+from src.assignment_engine import AsignadorPedidos
 
 logger = logging.getLogger(__name__)
 
 class SimulacionEngine:
-    def __init__(self):
+    def __init__(self, config, mapa=None):
         self.tick_actual = 0
-        self.hora_simulada = 0  # Empieza a las 00:00
-        self.actores: Dict[str, Actor] = {}
-        self.misiones: Dict[str, Mision] = {}
-        self.historial: List[HistorialMision] = []
-        self.misiones_pendientes: List[str] = []  # IDs de misiones no asignadas
-        self._inicializar_actores()
+        self.config = config  # Guardar configuración
+        self.mapa = mapa
 
-    def _inicializar_actores(self):
-        """Carga los actores desde la config."""
-        for data in config.ACTORES_INICIALES:
-            actor = Actor(nombre=data["nombre"], tipo=data["tipo"], eficiencia=data["eficiencia"])
-            self.actores[actor.id] = actor
-        logger.info(f"Actores inicializados: {[a.nombre for a in self.actores.values()]}")
+        # INICIALIZAR DICCIONARIOS
+        self.comercios = {}
+        self.clientes = {}
+        self.repartidores = {}
+        self.pedidos = {}
+        self.pedidos_pendientes = []
+
+        # Cargar entidades directamente desde config
+        self._cargar_desde_config()
+
+        self.asignador = AsignadorPedidos(
+            self.repartidores,
+            self.comercios,
+            self.clientes
+        )
+
+        logger.info(f"Motor iniciado con {len(self.comercios)} comercios, "
+                f"{len(self.clientes)} clientes, {len(self.repartidores)} repartidores")
+
+    def _cargar_desde_config(self):
+        """Carga entidades directamente desde la configuración"""
+        config = self.config
+
+        # Comercios
+        for i, c in enumerate(config['comercios']):
+            id = f"COM_{i}"
+            # Acceso directo a atributos (c es un objeto ComercioConfig)
+            self.comercios[id] = Comercio(
+                id,
+                c.nombre,
+                c.x,          # <-- así, sin getattr
+                c.y,
+                c.tiempo_preparacion
+            )
+            logger.info(f"Comercio cargado: {c.nombre} en ({c.x}, {c.y})")
+
+        # Clientes
+        for i, c in enumerate(config['clientes']):
+            id = f"CLI_{i}"
+            self.clientes[id] = Cliente(
+                id,
+                c.nombre,
+                c.x,
+                c.y,
+                c.radio_max
+            )
+            logger.info(f"Cliente cargado: {c.nombre} en ({c.x}, {c.y})")
+
+        # Repartidores
+        for i, r in enumerate(config['repartidores']):
+            id = f"REP_{i}"
+            self.repartidores[id] = Repartidor(
+                id,
+                r.nombre,
+                r.x,
+                r.y,
+                r.max_pedidos
+            )
+            self.repartidores[id].velocidad_base = r.velocidad
+            logger.info(f"Repartidor cargado: {r.nombre} en ({r.x}, {r.y})")
+
+    def _inicializar_entidades_desde_config(self):  # <-- NUEVO MÉTODO
+        """Inicializa entidades usando la configuración del dialog"""
+        # Comercios
+        for i, c in enumerate(self.config['comercios']):
+            id = f"COM_{i}"
+            self.comercios[id] = Comercio(
+                id, c.nombre, c.x, c.y, c.tiempo_preparacion
+            )
+
+        # Clientes
+        for i, c in enumerate(self.config['clientes']):
+            id = f"CLI_{i}"
+            self.clientes[id] = Cliente(
+                id, c.nombre, c.x, c.y, c.radio_max
+            )
+
+        # Repartidores
+        for i, r in enumerate(self.config['repartidores']):
+            id = f"REP_{i}"
+            self.repartidores[id] = Repartidor(
+                id, r.nombre, r.x, r.y, r.max_pedidos
+            )
+            self.repartidores[id].velocidad_base = r.velocidad
 
     def avanzar_tick(self):
-        """Avanza un tick de simulación."""
         self.tick_actual += 1
-        self.hora_simulada = (self.hora_simulada + config.TICK_DURATION_MINUTES / 60) % 24
-        logger.info(f"--- Tick {self.tick_actual} | Hora Simulada: {self._hora_formateada()} ---")
+        logger.info(f"--- Tick {self.tick_actual} ---")
 
-        # 1. Generar nuevas misiones (aleatorio simple para pruebas)
-        self._generar_misiones()
+        # 1. Generar nuevos pedidos aleatorios
+        self._generar_pedidos()
 
-        # 2. Calcular prioridades de todas las misiones pendientes
-        prioridades = self._calcular_prioridades_pendientes()
+        # 2. Intentar asignar pedidos pendientes
+        self._asignar_pedidos()
 
-        # 3. Asignar la misión de mayor prioridad a un actor (si hay)
-        self._asignar_mejor_mision(prioridades)
+        # 3. Actualizar estado de repartidores
+        self._actualizar_repartidores()
 
-        # 4. Actualizar estado de misiones (ej: verificar si expiraron)
-        self._limpiar_misiones_expiradas()
+        # 4. Limpiar pedidos completados
+        self._limpiar_completados()
 
-    def _hora_formateada(self) -> str:
-        """Devuelve la hora simulada en formato HH:MM."""
-        horas = int(self.hora_simulada)
-        minutos = int((self.hora_simulada - horas) * 60)
-        return f"{horas:02d}:{minutos:02d}"
+    def _generar_pedidos(self):
+        # Generar en tick 1 y luego cada X ticks
+        if (self.tick_actual == 1 or self.tick_actual % 100 == 0) and self.clientes and self.comercios:
+            num_pedidos = random.randint(1, 5)
+            for _ in range(num_pedidos):
+                cliente_id = random.choice(list(self.clientes.keys()))
+                comercio_id = random.choice(list(self.comercios.keys()))
 
-    def _generar_misiones(self):
-        """Genera una nueva misión de prueba cada ciertos ticks."""
-        # Ejemplo: generar una misión cada 4 ticks (cada hora)
-        if self.tick_actual % 4 == 0:
-            nueva_mision = Mision(
-                nombre=f"Mision_{self.tick_actual}",
-                prioridad_base=10.0,  # Prioridad base configurable
-                tiempo_limite_horas=8.0,  # 8 horas para completarse
-                tick_creacion=self.tick_actual
-            )
-            self.misiones[nueva_mision.id] = nueva_mision
-            self.misiones_pendientes.append(nueva_mision.id)
-            logger.info(f"Nueva misión generada: {nueva_mision.nombre} (ID: {nueva_mision.id})")
+                pedido = Pedido(
+                    f"PED_{len(self.pedidos)}",
+                    cliente_id,
+                    comercio_id,
+                    self.tick_actual
+                )
+                self.pedidos[pedido.id] = pedido
+                self.pedidos_pendientes.append(pedido.id)
 
-    def _calcular_prioridades_pendientes(self) -> Dict[str, float]:
-        """Calcula la prioridad actual para cada misión pendiente."""
-        prioridades = {}
-        for mision_id in self.misiones_pendientes:
-            mision = self.misiones[mision_id]
-            prioridad = calcular_prioridad(mision, self.tick_actual, int(self.hora_simulada))
-            prioridades[mision_id] = prioridad
+                logger.info(f"Nuevo pedido: {pedido.id} - "
+                           f"Cliente: {self.clientes[cliente_id].nombre} - "
+                           f"Comercio: {self.comercios[comercio_id].nombre}")
 
-            # Guardar en historial
-            self.historial.append(HistorialMision(
-                tick=self.tick_actual,
-                mision_id=mision_id,
-                prioridad_calculada=prioridad,
-                hora_simulada=self._hora_formateada(),
-                evento="Prioridad calculada"
-            ))
-        return prioridades
+    def _asignar_pedidos(self):
+        for pedido_id in self.pedidos_pendientes[:]:
+            pedido = self.pedidos[pedido_id]
 
-    def _asignar_mejor_mision(self, prioridades: Dict[str, float]):
-        """Encuentra la misión con mayor prioridad y la asigna al mejor actor."""
-        if not prioridades:
-            logger.debug("No hay misiones pendientes para asignar.")
+            # Intentar asignar
+            exito, resultado = self.asignador.asignar_pedido(pedido)
+
+            if exito:
+                self.pedidos_pendientes.remove(pedido_id)
+                logger.info(f"Pedido {pedido_id} asignado a {resultado.nombre}")
+                self._actualizar_ruta_mapa(resultado)
+            else:
+                logger.debug(f"Pedido {pedido_id} no asignado: {resultado}")
+
+    def _actualizar_ruta_mapa(self, repartidor):
+        """Convierte los pedidos activos en puntos de ruta para el mapa"""
+        if not self.mapa:
             return
 
-        # Encontrar la misión con la prioridad más alta (sin ajuste de actor aún)
-        mision_id_mejor = max(prioridades, key=prioridades.get)
-        mision = self.misiones[mision_id_mejor]
-        prioridad_base_mejor = prioridades[mision_id_mejor]
+        puntos = []
+        for pa in repartidor.pedidos_activos:
+            # Agregar punto del comercio si aún no se ha visitado o está pendiente
+            if pa.estado in ["camino_comercio", "esperando_preparacion"]:
+                puntos.append((pa.comercio.x, pa.comercio.y))
+            # Siempre agregar el punto del cliente (aún no entregado)
+            if pa.estado != "completado":
+                puntos.append((pa.cliente.x, pa.cliente.y))
 
-        # Encontrar el actor más eficiente disponible (aquí simplificamos: todos disponibles)
-        # En un caso real, aquí filtrarías por capacidad, ubicación, etc.
-        if not self.actores:
-            logger.warning("No hay actores para asignar misiones.")
-            return
+        logger.info(f"Ruta para {repartidor.nombre}: {len(puntos)} puntos")
+        self.mapa.actualizar_ruta(repartidor.id, puntos)
 
-        # Elegir el actor que maximice la prioridad ajustada (el más eficiente)
-        mejor_actor = max(self.actores.values(), key=lambda a: a.eficiencia)
-        prioridad_ajustada = calcular_prioridad_ajustada_actor(prioridad_base_mejor, mejor_actor)
+    def _actualizar_repartidores(self):
+        for r in self.repartidores.values():
+            if not r.pedidos_activos:
+                continue
 
-        # Asignar
-        mision.asignado_a = mejor_actor.id
-        mision.tick_asignacion = self.tick_actual
-        mejor_actor.misiones_asignadas.append(mision.id)
-        self.misiones_pendientes.remove(mision.id)
+            # Actualizar estado de cada pedido activo
+            for pa in r.pedidos_activos:
+                if pa.estado == "camino_comercio":
+                    # Verificar si llegó al comercio
+                    dist = self._distancia(r.x, r.y, pa.comercio.x, pa.comercio.y)
+                    if dist < 3:  # Llegó
+                        pa.estado = "esperando_preparacion"
+                        pa.tick_llegada_comercio = self.tick_actual
+                        logger.info(f"{r.nombre} llegó a comercio {pa.comercio.nombre}")
 
-        logger.info(f"ASIGNACIÓN: Misión '{mision.nombre}' (Prioridad: {prioridad_base_mejor:.2f}) "
-                    f"asignada a '{mejor_actor.nombre}'. Prioridad ajustada: {prioridad_ajustada:.2f}")
+                elif pa.estado == "esperando_preparacion":
+                    # Esperar tiempo de preparación
+                    ticks_espera = pa.tiempo_preparacion // 2  # 1 tick = 0.5s? Ajustar
+                    if self.tick_actual - pa.tick_llegada_comercio >= ticks_espera:
+                        pa.estado = "camino_cliente"
+                        pa.tick_salida_comercio = self.tick_actual
+                        logger.info(f"{r.nombre} salió de {pa.comercio.nombre} hacia cliente")
 
-        self.historial.append(HistorialMision(
-            tick=self.tick_actual,
-            mision_id=mision.id,
-            prioridad_calculada=prioridad_base_mejor,
-            hora_simulada=self._hora_formateada(),
-            evento=f"Asignada a {mejor_actor.nombre}"
-        ))
+                elif pa.estado == "camino_cliente":
+                    # Verificar si llegó al cliente
+                    dist = self._distancia(r.x, r.y, pa.cliente.x, pa.cliente.y)
+                    if dist < 3:
+                        pa.estado = "completado"
+                        pa.tick_llegada_cliente = self.tick_actual
+                        logger.info(f"{r.nombre} entregó pedido a {pa.cliente.nombre}")
 
-    def _limpiar_misiones_expiradas(self):
-        """Elimina misiones que superaron su tiempo límite sin asignar."""
-        expiradas = []
-        for mision_id in self.misiones_pendientes[:]:  # Iterar sobre copia
-            mision = self.misiones[mision_id]
-            if mision.tiempo_restante(self.tick_actual) <= 0:
-                logger.warning(f"Misión '{mision.nombre}' expiró sin ser asignada.")
-                self.misiones_pendientes.remove(mision_id)
-                expiradas.append(mision_id)
-                self.historial.append(HistorialMision(
-                    tick=self.tick_actual,
-                    mision_id=mision.id,
-                    prioridad_calculada=0,
-                    hora_simulada=self._hora_formateada(),
-                    evento="EXPIRÓ"
-                ))
-        # Opcional: Podrías moverlas a otro estado, pero aquí las dejamos en el diccionario general.
+            # Recalcular ruta
+            self.asignador.recalcular_ruta(r)
+
+    def _limpiar_completados(self):
+        for r in self.repartidores.values():
+            # Contar antes
+            antes = len(r.pedidos_activos)
+
+            # Filtrar solo los no completados
+            r.pedidos_activos = [p for p in r.pedidos_activos if p.estado != "completado"]
+
+            # Si se liberó espacio, loguearlo
+            despues = len(r.pedidos_activos)
+            if despues < antes:
+                logger.info(f"{r.nombre} liberó {antes - despues} pedido(s). Ahora tiene {despues}/{r.max_pedidos}")
+
+                # Recalcular ruta y actualizar mapa
+                self.asignador.recalcular_ruta(r)
+                self._actualizar_ruta_mapa(r)
+
+    def _distancia(self, x1, y1, x2, y2):
+        return ((x2-x1)**2 + (y2-y1)**2)**0.5
+
+    def obtener_datos_mapa(self):
+        """Devuelve datos para actualizar el mapa"""
+        return {
+            'comercios': {id: {'x': c.x, 'y': c.y, 'nombre': c.nombre}
+                         for id, c in self.comercios.items()},
+            'clientes': {id: {'x': c.x, 'y': c.y, 'nombre': c.nombre, 'radio': c.radio_max}
+                        for id, c in self.clientes.items()},
+            'repartidores': {id: {
+                'x': r.x, 'y': r.y, 'nombre': r.nombre,
+                'pedidos': len(r.pedidos_activos),
+                'max': r.max_pedidos,
+                'activo': r.activo,
+                'ruta': [(p.comercio.x, p.comercio.y) if p.estado == 'camino_comercio'
+                        else (p.cliente.x, p.cliente.y) for p in r.pedidos_activos]
+            } for id, r in self.repartidores.items()}
+        }

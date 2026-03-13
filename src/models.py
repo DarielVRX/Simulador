@@ -1,40 +1,51 @@
 # src/models.py
-from dataclasses import dataclass, field
-from typing import List, Optional
-from src.config import ActorTipo
-import uuid
+import random
 
-@dataclass
-class Mision:
-    """Representa una tarea/misión a ser asignada."""
-    id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
-    nombre: str = "Misión"
-    prioridad_base: float = 10.0  # Prioridad inherente al crearse
-    tiempo_limite_horas: float = 24.0  # Horas desde la creación para completarla
-    tick_creacion: int = 0
-    tick_asignacion: Optional[int] = None
-    asignado_a: Optional[str] = None
+class Comercio:
+    def __init__(self, id, nombre, x, y, tiempo_preparacion_base=10):
+        self.id = id
+        self.nombre = nombre
+        self.x = x
+        self.y = y
+        self.tiempo_preparacion_base = tiempo_preparacion_base
+        self.tiempo_preparacion_actual = tiempo_preparacion_base
 
-    @property
-    def tiempo_restante(self, tick_actual) -> float:
-        ticks_transcurridos = tick_actual - self.tick_creacion
-        horas_transcurridas = ticks_transcurridos * 0.25  # 15 min ticks -> 0.25 horas
-        return max(0, self.tiempo_limite_horas - horas_transcurridas)
+class Cliente:
+    def __init__(self, id, nombre, x, y, radio_max=15):
+        self.id = id
+        self.nombre = nombre
+        self.x = x
+        self.y = y
+        self.radio_max = radio_max
 
-@dataclass
-class Actor:
-    """Representa a los tres tipos de actores (Cliente, Operador, Sistema)."""
-    id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
-    nombre: str = "Actor"
-    tipo: ActorTipo = ActorTipo.CLIENTE
-    eficiencia: float = 1.0  # Multiplicador de prioridad
-    misiones_asignadas: List[str] = field(default_factory=list)
+class Repartidor:
+    def __init__(self, id, nombre, x, y, max_pedidos=2):
+        self.id = id
+        self.nombre = nombre
+        self.x = x
+        self.y = y
+        self.max_pedidos = max_pedidos
+        self.pedidos_activos = []
+        self.activo = True
+        self.ruta_actual = []
+        self.velocidad_base = 2
 
-@dataclass
-class HistorialMision:
-    """Para guardar el log de eventos de cada misión."""
-    tick: int
-    mision_id: str
-    prioridad_calculada: float
-    hora_simulada: str
-    evento: str
+class Pedido:
+    def __init__(self, id, cliente_id, comercio_id, tick_creacion):
+        self.id = id
+        self.cliente_id = cliente_id
+        self.comercio_id = comercio_id
+        self.tick_creacion = tick_creacion
+        self.estado = "pendiente"
+        self.repartidor_id = None
+
+class PedidoAsignado:
+    def __init__(self, pedido, comercio, cliente, tiempo_preparacion):
+        self.pedido = pedido
+        self.comercio = comercio
+        self.cliente = cliente
+        self.tiempo_preparacion = tiempo_preparacion
+        self.estado = "camino_comercio"
+        self.tick_llegada_comercio = None
+        self.tick_salida_comercio = None
+        self.tick_llegada_cliente = None

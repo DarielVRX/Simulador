@@ -1,0 +1,285 @@
+2026-03-13 16:05:34,865 - __main__ - INFO - === INICIANDO SIMULADOR DE SISTEMA DE ENTREGAS ===
+2026-03-13 16:06:26,803 - __main__ - INFO - Configuración cargada:
+2026-03-13 16:06:26,804 - __main__ - INFO -   • Comercios: 1
+2026-03-13 16:06:26,804 - __main__ - INFO -   • Clientes: 2
+2026-03-13 16:06:26,804 - __main__ - INFO -   • Repartidores: 2
+2026-03-13 16:06:26,805 - __main__ - INFO -   • Constantes: 0
+2026-03-13 16:06:26,805 - src.engine - INFO - Comercio cargado: KFC en (10.0, 50.0)
+2026-03-13 16:06:26,805 - src.engine - INFO - Cliente cargado: Juan en (50.0, 20.0)
+2026-03-13 16:06:26,806 - src.engine - INFO - Cliente cargado: Jose en (20.0, 50.0)
+2026-03-13 16:06:26,806 - src.engine - INFO - Repartidor cargado: Rep1 en (10.0, 10.0)
+2026-03-13 16:06:26,806 - src.engine - INFO - Repartidor cargado: Rep2 en (60.0, 40.0)
+2026-03-13 16:06:26,806 - src.engine - INFO - Motor iniciado con 1 comercios, 2 clientes, 2 repartidores
+2026-03-13 16:06:26,807 - __main__ - INFO - Repartidor Rep1 posición: (10.0, 10.0)
+2026-03-13 16:06:26,807 - __main__ - INFO - Repartidor Rep2 posición: (60.0, 40.0)
+2026-03-13 16:06:27,945 - src.engine - INFO - --- Tick 1 ---
+2026-03-13 16:06:27,945 - src.engine - INFO - Nuevo pedido: PED_0 - Cliente: Juan - Comercio: KFC
+2026-03-13 16:06:27,945 - src.assignment_engine - INFO - Repartidor Rep1 ahora tiene 1 pedidos activos
+2026-03-13 16:06:27,945 - src.assignment_engine - INFO - Pedido PED_0 asignado a Rep1
+2026-03-13 16:06:27,945 - src.engine - INFO - Pedido PED_0 asignado a Rep1
+2026-03-13 16:06:27,945 - src.engine - INFO - Ruta para Rep1: 2 puntos
+2026-03-13 16:06:28,479 - src.engine - INFO - --- Tick 2 ---
+2026-03-13 16:06:29,044 - src.engine - INFO - --- Tick 3 ---
+2026-03-13 16:06:29,616 - src.engine - INFO - --- Tick 4 ---
+2026-03-13 16:06:30,191 - src.engine - INFO - --- Tick 5 ---
+2026-03-13 16:06:30,735 - src.engine - INFO - --- Tick 6 ---
+2026-03-13 16:06:31,267 - src.engine - INFO - --- Tick 7 ---
+2026-03-13 16:06:31,800 - src.engine - INFO - --- Tick 8 ---
+2026-03-13 16:06:32,333 - src.engine - INFO - --- Tick 9 ---
+2026-03-13 16:06:32,866 - src.engine - INFO - --- Tick 10 ---
+2026-03-13 16:06:33,399 - src.engine - INFO - --- Tick 11 ---
+2026-03-13 16:06:33,933 - src.engine - INFO - --- Tick 12 ---
+2026-03-13 16:06:34,468 - src.engine - INFO - --- Tick 13 ---
+2026-03-13 16:06:35,008 - src.engine - INFO - --- Tick 14 ---
+2026-03-13 16:06:35,583 - src.engine - INFO - --- Tick 15 ---
+2026-03-13 16:06:36,170 - src.engine - INFO - --- Tick 16 ---
+2026-03-13 16:06:36,759 - src.engine - INFO - --- Tick 17 ---
+2026-03-13 16:06:37,340 - src.engine - INFO - --- Tick 18 ---
+2026-03-13 16:06:37,924 - src.engine - INFO - --- Tick 19 ---
+2026-03-13 16:06:38,472 - src.engine - INFO - --- Tick 20 ---
+2026-03-13 16:06:39,055 - src.engine - INFO - --- Tick 21 ---
+2026-03-13 16:06:39,602 - src.engine - INFO - --- Tick 22 ---
+2026-03-13 16:06:40,168 - src.engine - INFO - --- Tick 23 ---
+2026-03-13 16:06:40,721 - src.engine - INFO - --- Tick 24 ---
+2026-03-13 16:06:41,296 - src.engine - INFO - --- Tick 25 ---
+2026-03-13 16:06:41,882 - src.engine - INFO - --- Tick 26 ---
+2026-03-13 16:06:42,453 - src.engine - INFO - --- Tick 27 ---
+2026-03-13 16:06:42,995 - src.engine - INFO - --- Tick 28 ---
+2026-03-13 16:06:43,571 - src.engine - INFO - --- Tick 29 ---
+2026-03-13 16:06:44,159 - src.engine - INFO - --- Tick 30 ---
+2026-03-13 16:06:44,732 - src.engine - INFO - --- Tick 31 ---
+2026-03-13 16:06:45,272 - src.engine - INFO - --- Tick 32 ---
+2026-03-13 16:06:45,834 - src.engine - INFO - --- Tick 33 ---
+2026-03-13 16:06:46,396 - src.engine - INFO - --- Tick 34 ---
+2026-03-13 16:06:46,940 - src.engine - INFO - --- Tick 35 ---
+2026-03-13 16:06:47,476 - src.engine - INFO - --- Tick 36 ---
+2026-03-13 16:06:48,009 - src.engine - INFO - --- Tick 37 ---
+2026-03-13 16:06:48,541 - src.engine - INFO - --- Tick 38 ---
+2026-03-13 16:06:49,079 - src.engine - INFO - --- Tick 39 ---
+2026-03-13 16:06:49,079 - src.mapa - INFO - Rep1 llegó a destino (10.0, 50.0)
+2026-03-13 16:06:49,612 - src.engine - INFO - --- Tick 40 ---
+2026-03-13 16:06:50,144 - src.engine - INFO - --- Tick 41 ---
+2026-03-13 16:06:50,674 - src.engine - INFO - --- Tick 42 ---
+2026-03-13 16:06:51,206 - src.engine - INFO - --- Tick 43 ---
+2026-03-13 16:06:51,737 - src.engine - INFO - --- Tick 44 ---
+2026-03-13 16:06:52,267 - src.engine - INFO - --- Tick 45 ---
+2026-03-13 16:06:52,267 - src.mapa - INFO - Rep1 llegó a destino (50.0, 20.0)
+2026-03-13 16:06:52,796 - src.engine - INFO - --- Tick 46 ---
+2026-03-13 16:06:53,326 - src.engine - INFO - --- Tick 47 ---
+2026-03-13 16:06:53,855 - src.engine - INFO - --- Tick 48 ---
+2026-03-13 16:06:54,385 - src.engine - INFO - --- Tick 49 ---
+2026-03-13 16:06:54,915 - src.engine - INFO - --- Tick 50 ---
+2026-03-13 16:06:55,444 - src.engine - INFO - --- Tick 51 ---
+2026-03-13 16:06:55,974 - src.engine - INFO - --- Tick 52 ---
+2026-03-13 16:06:56,503 - src.engine - INFO - --- Tick 53 ---
+2026-03-13 16:06:57,033 - src.engine - INFO - --- Tick 54 ---
+2026-03-13 16:06:57,563 - src.engine - INFO - --- Tick 55 ---
+2026-03-13 16:06:58,092 - src.engine - INFO - --- Tick 56 ---
+2026-03-13 16:06:58,622 - src.engine - INFO - --- Tick 57 ---
+2026-03-13 16:06:59,152 - src.engine - INFO - --- Tick 58 ---
+2026-03-13 16:06:59,681 - src.engine - INFO - --- Tick 59 ---
+2026-03-13 16:07:00,209 - src.engine - INFO - --- Tick 60 ---
+2026-03-13 16:07:00,738 - src.engine - INFO - --- Tick 61 ---
+2026-03-13 16:07:01,268 - src.engine - INFO - --- Tick 62 ---
+2026-03-13 16:07:01,797 - src.engine - INFO - --- Tick 63 ---
+2026-03-13 16:07:02,329 - src.engine - INFO - --- Tick 64 ---
+2026-03-13 16:07:02,859 - src.engine - INFO - --- Tick 65 ---
+2026-03-13 16:07:03,409 - src.engine - INFO - --- Tick 66 ---
+2026-03-13 16:07:03,941 - src.engine - INFO - --- Tick 67 ---
+2026-03-13 16:07:04,472 - src.engine - INFO - --- Tick 68 ---
+2026-03-13 16:07:05,002 - src.engine - INFO - --- Tick 69 ---
+2026-03-13 16:07:05,531 - src.engine - INFO - --- Tick 70 ---
+2026-03-13 16:07:06,061 - src.engine - INFO - --- Tick 71 ---
+2026-03-13 16:07:06,591 - src.engine - INFO - --- Tick 72 ---
+2026-03-13 16:07:07,119 - src.engine - INFO - --- Tick 73 ---
+2026-03-13 16:07:07,648 - src.engine - INFO - --- Tick 74 ---
+2026-03-13 16:07:08,183 - src.engine - INFO - --- Tick 75 ---
+2026-03-13 16:07:08,713 - src.engine - INFO - --- Tick 76 ---
+2026-03-13 16:07:09,246 - src.engine - INFO - --- Tick 77 ---
+2026-03-13 16:07:09,796 - src.engine - INFO - --- Tick 78 ---
+2026-03-13 16:07:10,336 - src.engine - INFO - --- Tick 79 ---
+2026-03-13 16:07:10,866 - src.engine - INFO - --- Tick 80 ---
+2026-03-13 16:07:11,400 - src.engine - INFO - --- Tick 81 ---
+2026-03-13 16:07:11,935 - src.engine - INFO - --- Tick 82 ---
+2026-03-13 16:07:12,487 - src.engine - INFO - --- Tick 83 ---
+2026-03-13 16:07:13,023 - src.engine - INFO - --- Tick 84 ---
+2026-03-13 16:07:13,584 - src.engine - INFO - --- Tick 85 ---
+2026-03-13 16:07:14,150 - src.engine - INFO - --- Tick 86 ---
+2026-03-13 16:07:14,683 - src.engine - INFO - --- Tick 87 ---
+2026-03-13 16:07:15,220 - src.engine - INFO - --- Tick 88 ---
+2026-03-13 16:07:15,784 - src.engine - INFO - --- Tick 89 ---
+2026-03-13 16:07:16,319 - src.engine - INFO - --- Tick 90 ---
+2026-03-13 16:07:16,889 - src.engine - INFO - --- Tick 91 ---
+2026-03-13 16:07:17,471 - src.engine - INFO - --- Tick 92 ---
+2026-03-13 16:07:18,046 - src.engine - INFO - --- Tick 93 ---
+2026-03-13 16:07:18,604 - src.engine - INFO - --- Tick 94 ---
+2026-03-13 16:07:19,137 - src.engine - INFO - --- Tick 95 ---
+2026-03-13 16:07:19,710 - src.engine - INFO - --- Tick 96 ---
+2026-03-13 16:07:20,273 - src.engine - INFO - --- Tick 97 ---
+2026-03-13 16:07:20,811 - src.engine - INFO - --- Tick 98 ---
+2026-03-13 16:07:21,343 - src.engine - INFO - --- Tick 99 ---
+2026-03-13 16:07:21,875 - src.engine - INFO - --- Tick 100 ---
+2026-03-13 16:07:21,876 - src.engine - INFO - Nuevo pedido: PED_1 - Cliente: Juan - Comercio: KFC
+2026-03-13 16:07:21,876 - src.engine - INFO - Nuevo pedido: PED_2 - Cliente: Juan - Comercio: KFC
+2026-03-13 16:07:21,876 - src.engine - INFO - Nuevo pedido: PED_3 - Cliente: Juan - Comercio: KFC
+2026-03-13 16:07:21,876 - src.engine - INFO - Nuevo pedido: PED_4 - Cliente: Jose - Comercio: KFC
+2026-03-13 16:07:21,876 - src.assignment_engine - INFO - Repartidor Rep2 ahora tiene 1 pedidos activos
+2026-03-13 16:07:21,876 - src.assignment_engine - INFO - Pedido PED_1 asignado a Rep2
+2026-03-13 16:07:21,876 - src.engine - INFO - Pedido PED_1 asignado a Rep2
+2026-03-13 16:07:21,876 - src.engine - INFO - Ruta para Rep2: 2 puntos
+2026-03-13 16:07:21,876 - src.assignment_engine - INFO - Repartidor Rep1 ahora tiene 2 pedidos activos
+2026-03-13 16:07:21,876 - src.assignment_engine - INFO - Pedido PED_4 asignado a Rep1
+2026-03-13 16:07:21,876 - src.engine - INFO - Pedido PED_4 asignado a Rep1
+2026-03-13 16:07:21,877 - src.engine - INFO - Ruta para Rep1: 4 puntos
+2026-03-13 16:07:22,430 - src.engine - INFO - --- Tick 101 ---
+2026-03-13 16:07:22,987 - src.engine - INFO - --- Tick 102 ---
+2026-03-13 16:07:23,537 - src.engine - INFO - --- Tick 103 ---
+2026-03-13 16:07:24,081 - src.engine - INFO - --- Tick 104 ---
+2026-03-13 16:07:24,624 - src.engine - INFO - --- Tick 105 ---
+2026-03-13 16:07:24,624 - src.mapa - INFO - Rep1 llegó a destino (10.0, 50.0)
+2026-03-13 16:07:25,165 - src.engine - INFO - --- Tick 106 ---
+2026-03-13 16:07:25,705 - src.engine - INFO - --- Tick 107 ---
+2026-03-13 16:07:26,247 - src.engine - INFO - --- Tick 108 ---
+2026-03-13 16:07:26,788 - src.engine - INFO - --- Tick 109 ---
+2026-03-13 16:07:27,326 - src.engine - INFO - --- Tick 110 ---
+2026-03-13 16:07:27,866 - src.engine - INFO - --- Tick 111 ---
+2026-03-13 16:07:28,406 - src.engine - INFO - --- Tick 112 ---
+2026-03-13 16:07:28,958 - src.engine - INFO - --- Tick 113 ---
+2026-03-13 16:07:28,958 - src.mapa - INFO - Rep2 llegó a destino (10.0, 50.0)
+2026-03-13 16:07:29,499 - src.engine - INFO - --- Tick 114 ---
+2026-03-13 16:07:30,037 - src.engine - INFO - --- Tick 115 ---
+2026-03-13 16:07:30,574 - src.engine - INFO - --- Tick 116 ---
+2026-03-13 16:07:31,111 - src.engine - INFO - --- Tick 117 ---
+2026-03-13 16:07:31,651 - src.engine - INFO - --- Tick 118 ---
+2026-03-13 16:07:32,188 - src.engine - INFO - --- Tick 119 ---
+2026-03-13 16:07:32,188 - src.mapa - INFO - Rep2 llegó a destino (50.0, 20.0)
+2026-03-13 16:07:32,724 - src.engine - INFO - --- Tick 120 ---
+2026-03-13 16:07:33,261 - src.engine - INFO - --- Tick 121 ---
+2026-03-13 16:07:33,805 - src.engine - INFO - --- Tick 122 ---
+2026-03-13 16:07:34,344 - src.engine - INFO - --- Tick 123 ---
+2026-03-13 16:07:34,892 - src.engine - INFO - --- Tick 124 ---
+2026-03-13 16:07:35,470 - src.engine - INFO - --- Tick 125 ---
+2026-03-13 16:07:36,019 - src.engine - INFO - --- Tick 126 ---
+2026-03-13 16:07:36,556 - src.engine - INFO - --- Tick 127 ---
+2026-03-13 16:07:37,092 - src.engine - INFO - --- Tick 128 ---
+2026-03-13 16:07:37,627 - src.engine - INFO - --- Tick 129 ---
+2026-03-13 16:07:38,164 - src.engine - INFO - --- Tick 130 ---
+2026-03-13 16:07:38,701 - src.engine - INFO - --- Tick 131 ---
+2026-03-13 16:07:39,237 - src.engine - INFO - --- Tick 132 ---
+2026-03-13 16:07:39,773 - src.engine - INFO - --- Tick 133 ---
+2026-03-13 16:07:40,308 - src.engine - INFO - --- Tick 134 ---
+2026-03-13 16:07:40,844 - src.engine - INFO - --- Tick 135 ---
+2026-03-13 16:07:41,380 - src.engine - INFO - --- Tick 136 ---
+2026-03-13 16:07:41,915 - src.engine - INFO - --- Tick 137 ---
+2026-03-13 16:07:42,451 - src.engine - INFO - --- Tick 138 ---
+2026-03-13 16:07:42,986 - src.engine - INFO - --- Tick 139 ---
+2026-03-13 16:07:43,521 - src.engine - INFO - --- Tick 140 ---
+2026-03-13 16:07:44,062 - src.engine - INFO - --- Tick 141 ---
+2026-03-13 16:07:44,597 - src.engine - INFO - --- Tick 142 ---
+2026-03-13 16:07:45,134 - src.engine - INFO - --- Tick 143 ---
+2026-03-13 16:07:45,670 - src.engine - INFO - --- Tick 144 ---
+2026-03-13 16:07:46,205 - src.engine - INFO - --- Tick 145 ---
+2026-03-13 16:07:46,740 - src.engine - INFO - --- Tick 146 ---
+2026-03-13 16:07:47,278 - src.engine - INFO - --- Tick 147 ---
+2026-03-13 16:07:47,813 - src.engine - INFO - --- Tick 148 ---
+2026-03-13 16:07:48,348 - src.engine - INFO - --- Tick 149 ---
+2026-03-13 16:07:48,884 - src.engine - INFO - --- Tick 150 ---
+2026-03-13 16:07:49,418 - src.engine - INFO - --- Tick 151 ---
+2026-03-13 16:07:49,954 - src.engine - INFO - --- Tick 152 ---
+2026-03-13 16:07:50,490 - src.engine - INFO - --- Tick 153 ---
+2026-03-13 16:07:50,490 - src.mapa - INFO - Rep1 llegó a destino (50.0, 20.0)
+2026-03-13 16:07:51,023 - src.engine - INFO - --- Tick 154 ---
+2026-03-13 16:07:51,557 - src.engine - INFO - --- Tick 155 ---
+2026-03-13 16:07:52,089 - src.engine - INFO - --- Tick 156 ---
+2026-03-13 16:07:52,623 - src.engine - INFO - --- Tick 157 ---
+2026-03-13 16:07:53,156 - src.engine - INFO - --- Tick 158 ---
+2026-03-13 16:07:53,689 - src.engine - INFO - --- Tick 159 ---
+2026-03-13 16:07:54,222 - src.engine - INFO - --- Tick 160 ---
+2026-03-13 16:07:54,756 - src.engine - INFO - --- Tick 161 ---
+2026-03-13 16:07:55,289 - src.engine - INFO - --- Tick 162 ---
+2026-03-13 16:07:55,823 - src.engine - INFO - --- Tick 163 ---
+2026-03-13 16:07:56,356 - src.engine - INFO - --- Tick 164 ---
+2026-03-13 16:07:56,889 - src.engine - INFO - --- Tick 165 ---
+2026-03-13 16:07:57,422 - src.engine - INFO - --- Tick 166 ---
+2026-03-13 16:07:57,955 - src.engine - INFO - --- Tick 167 ---
+2026-03-13 16:07:58,489 - src.engine - INFO - --- Tick 168 ---
+2026-03-13 16:07:59,024 - src.engine - INFO - --- Tick 169 ---
+2026-03-13 16:07:59,025 - src.mapa - INFO - Rep1 llegó a destino (10.0, 50.0)
+2026-03-13 16:07:59,556 - src.engine - INFO - --- Tick 170 ---
+2026-03-13 16:08:00,087 - src.engine - INFO - --- Tick 171 ---
+2026-03-13 16:08:00,087 - src.mapa - INFO - Rep1 llegó a destino (20.0, 50.0)
+2026-03-13 16:08:00,616 - src.engine - INFO - --- Tick 172 ---
+2026-03-13 16:08:01,147 - src.engine - INFO - --- Tick 173 ---
+2026-03-13 16:08:01,676 - src.engine - INFO - --- Tick 174 ---
+2026-03-13 16:08:02,204 - src.engine - INFO - --- Tick 175 ---
+2026-03-13 16:08:02,733 - src.engine - INFO - --- Tick 176 ---
+2026-03-13 16:08:03,276 - src.engine - INFO - --- Tick 177 ---
+2026-03-13 16:08:03,805 - src.engine - INFO - --- Tick 178 ---
+2026-03-13 16:08:04,334 - src.engine - INFO - --- Tick 179 ---
+2026-03-13 16:08:04,863 - src.engine - INFO - --- Tick 180 ---
+2026-03-13 16:08:05,392 - src.engine - INFO - --- Tick 181 ---
+2026-03-13 16:08:05,921 - src.engine - INFO - --- Tick 182 ---
+2026-03-13 16:08:06,452 - src.engine - INFO - --- Tick 183 ---
+2026-03-13 16:08:06,981 - src.engine - INFO - --- Tick 184 ---
+2026-03-13 16:08:07,510 - src.engine - INFO - --- Tick 185 ---
+2026-03-13 16:08:08,039 - src.engine - INFO - --- Tick 186 ---
+2026-03-13 16:08:08,568 - src.engine - INFO - --- Tick 187 ---
+2026-03-13 16:08:09,098 - src.engine - INFO - --- Tick 188 ---
+2026-03-13 16:08:09,627 - src.engine - INFO - --- Tick 189 ---
+2026-03-13 16:08:10,156 - src.engine - INFO - --- Tick 190 ---
+2026-03-13 16:08:10,685 - src.engine - INFO - --- Tick 191 ---
+2026-03-13 16:08:11,215 - src.engine - INFO - --- Tick 192 ---
+2026-03-13 16:08:11,745 - src.engine - INFO - --- Tick 193 ---
+2026-03-13 16:08:12,274 - src.engine - INFO - --- Tick 194 ---
+2026-03-13 16:08:12,803 - src.engine - INFO - --- Tick 195 ---
+2026-03-13 16:08:13,332 - src.engine - INFO - --- Tick 196 ---
+2026-03-13 16:08:13,861 - src.engine - INFO - --- Tick 197 ---
+2026-03-13 16:08:14,389 - src.engine - INFO - --- Tick 198 ---
+2026-03-13 16:08:14,924 - src.engine - INFO - --- Tick 199 ---
+2026-03-13 16:08:15,453 - src.engine - INFO - --- Tick 200 ---
+2026-03-13 16:08:15,454 - src.engine - INFO - Nuevo pedido: PED_5 - Cliente: Juan - Comercio: KFC
+2026-03-13 16:08:15,454 - src.engine - INFO - Nuevo pedido: PED_6 - Cliente: Juan - Comercio: KFC
+2026-03-13 16:08:15,454 - src.engine - INFO - Nuevo pedido: PED_7 - Cliente: Jose - Comercio: KFC
+2026-03-13 16:08:15,454 - src.engine - INFO - Nuevo pedido: PED_8 - Cliente: Juan - Comercio: KFC
+2026-03-13 16:08:15,454 - src.engine - INFO - Nuevo pedido: PED_9 - Cliente: Jose - Comercio: KFC
+2026-03-13 16:08:15,454 - src.assignment_engine - INFO - Repartidor Rep2 ahora tiene 2 pedidos activos
+2026-03-13 16:08:15,454 - src.assignment_engine - INFO - Pedido PED_7 asignado a Rep2
+2026-03-13 16:08:15,454 - src.engine - INFO - Pedido PED_7 asignado a Rep2
+2026-03-13 16:08:15,455 - src.engine - INFO - Ruta para Rep2: 4 puntos
+2026-03-13 16:08:15,993 - src.engine - INFO - --- Tick 201 ---
+2026-03-13 16:08:16,531 - src.engine - INFO - --- Tick 202 ---
+2026-03-13 16:08:16,572 - src.engine - INFO - --- Tick 203 ---
+2026-03-13 16:08:17,119 - src.engine - INFO - --- Tick 204 ---
+2026-03-13 16:08:17,658 - src.engine - INFO - --- Tick 205 ---
+2026-03-13 16:08:18,195 - src.engine - INFO - --- Tick 206 ---
+2026-03-13 16:08:18,733 - src.engine - INFO - --- Tick 207 ---
+2026-03-13 16:08:18,733 - src.mapa - INFO - Rep2 llegó a destino (10.0, 50.0)
+2026-03-13 16:08:19,268 - src.engine - INFO - --- Tick 208 ---
+2026-03-13 16:08:19,805 - src.engine - INFO - --- Tick 209 ---
+2026-03-13 16:08:20,340 - src.engine - INFO - --- Tick 210 ---
+2026-03-13 16:08:20,875 - src.engine - INFO - --- Tick 211 ---
+2026-03-13 16:08:21,410 - src.engine - INFO - --- Tick 212 ---
+2026-03-13 16:08:21,944 - src.engine - INFO - --- Tick 213 ---
+2026-03-13 16:08:21,945 - src.mapa - INFO - Rep2 llegó a destino (50.0, 20.0)
+2026-03-13 16:08:22,482 - src.engine - INFO - --- Tick 214 ---
+2026-03-13 16:08:23,015 - src.engine - INFO - --- Tick 215 ---
+2026-03-13 16:08:23,548 - src.engine - INFO - --- Tick 216 ---
+2026-03-13 16:08:24,081 - src.engine - INFO - --- Tick 217 ---
+2026-03-13 16:08:24,614 - src.engine - INFO - --- Tick 218 ---
+2026-03-13 16:08:25,147 - src.engine - INFO - --- Tick 219 ---
+2026-03-13 16:08:25,148 - src.mapa - INFO - Rep2 llegó a destino (10.0, 50.0)
+2026-03-13 16:08:25,679 - src.engine - INFO - --- Tick 220 ---
+2026-03-13 16:08:26,208 - src.engine - INFO - --- Tick 221 ---
+2026-03-13 16:08:26,209 - src.mapa - INFO - Rep2 llegó a destino (20.0, 50.0)
+2026-03-13 16:08:26,738 - src.engine - INFO - --- Tick 222 ---
+2026-03-13 16:08:27,267 - src.engine - INFO - --- Tick 223 ---
+2026-03-13 16:08:27,800 - src.engine - INFO - --- Tick 224 ---
+2026-03-13 16:08:28,328 - src.engine - INFO - --- Tick 225 ---
+2026-03-13 16:08:28,858 - src.engine - INFO - --- Tick 226 ---
+2026-03-13 16:08:29,388 - src.engine - INFO - --- Tick 227 ---
+2026-03-13 16:08:29,916 - src.engine - INFO - --- Tick 228 ---
+2026-03-13 16:08:30,445 - src.engine - INFO - --- Tick 229 ---
+2026-03-13 16:08:31,023 - src.engine - INFO - --- Tick 230 ---
+2026-03-13 16:08:31,590 - src.engine - INFO - --- Tick 231 ---
+2026-03-13 16:08:32,122 - src.engine - INFO - --- Tick 232 ---
+2026-03-13 16:08:32,483 - __main__ - INFO - === SIMULACIÓN FINALIZADA ===
